@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#062070">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Puzzle Challenge</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Background: your looping video sits on top of an animated CSS fallback ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-fallback">
+      <i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto"
+           src="assets/bg.mp4"></video>
+    <div class="bg-shade"></div>
+  </div>
+
+  <!-- Hidden admin hotspot: press and hold the top-left corner for 3 seconds -->
+  <div id="adminHotspot" class="admin-hotspot" aria-hidden="true"></div>
+
+  <!-- ===================== GAME SCREEN ===================== -->
+  <section id="screenHome" class="screen active" aria-label="Game">
+    <header class="logo-wrap">
+      <h1 class="title-fallback"><span class="t1">PUZZLE</span><span class="t2">CHALLENGE</span></h1>
+    </header>
+
+    <div class="timer-card" id="timerCard">
+      <div class="timer-label" id="timerLabel">READY?</div>
+      <div class="timer" id="timer">00:00.00</div>
+    </div>
+
+    <div class="btn-row">
+      <button id="btnStart" class="orb orb-green" type="button"><span>START</span></button>
+      <button id="btnFinish" class="orb orb-red" type="button" disabled><span>FINISH</span></button>
+    </div>
+
+    <p class="hint" id="hint">Tap <b>START</b>, then build the puzzle as fast as you can!</p>
+
+    <button id="btnCancel" class="text-btn" type="button" hidden>✕ Cancel this game</button>
+
+    <footer class="foot">
+      <img class="brand" src="assets/brand-logo.png" alt="" onerror="this.style.visibility='hidden'">
+      <button id="btnBoard" class="pill" type="button">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5 5 5 0 0 1-3.4 2.9V19h3v2H8v-2h3v-3.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4V3zm10 4v4a3 3 0 0 0 2-3V7h-2zM5 7v1a3 3 0 0 0 2 3V7H5z"/></svg>
+        LEADERBOARD
+      </button>
+    </footer>
+  </section>
+
+  <!-- ===================== LEADERBOARD ===================== -->
+  <section id="screenBoard" class="screen" aria-label="Leaderboard">
+    <header class="board-head">
+      <h2 class="board-title">TOP <span>10</span></h2>
+      <p class="board-sub" id="boardSub"></p>
+    </header>
+
+    <ol class="board" id="boardList"></ol>
+
+    <footer class="foot">
+      <img class="brand" src="assets/brand-logo.png" alt="" onerror="this.style.visibility='hidden'">
+      <button id="btnReset" class="pill danger small" type="button">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+        RESET
+      </button>
+      <button id="btnBack" class="pill" type="button">
+        <svg viewBox="0 0 24 24" class="ico"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+        BACK
+      </button>
+    </footer>
+  </section>
+
+  <!-- ===================== COUNTDOWN OVERLAY ===================== -->
+  <div id="countdown" class="overlay countdown" hidden>
+    <div class="count-num" id="countNum">3</div>
+  </div>
+
+  <!-- ===================== RESULT + NAME ENTRY ===================== -->
+  <div id="result" class="overlay" hidden>
+    <div class="card result-card">
+      <div class="result-title">FINISHED!</div>
+      <div class="result-time" id="resultTime">00:00.00</div>
+      <div class="result-rank" id="resultRank"></div>
+
+      <div class="name-label">ENTER YOUR NAME</div>
+      <div class="name-field" id="nameField"><span id="nameText"></span><i class="caret"></i></div>
+
+      <div class="kb" id="keyboard"></div>
+
+      <div class="result-actions">
+        <button id="btnSkip" class="pill ghost" type="button">SKIP</button>
+        <button id="btnSave" class="pill go" type="button">SAVE MY TIME</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONFIRM DIALOG ===================== -->
+  <div id="confirm" class="overlay" hidden>
+    <div class="card confirm-card">
+      <p id="confirmText">Are you sure?</p>
+      <div class="result-actions">
+        <button id="confirmNo" class="pill ghost" type="button">NO</button>
+        <button id="confirmYes" class="pill danger" type="button">YES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADMIN ===================== -->
+  <div id="admin" class="overlay" hidden>
+    <div class="card admin-card">
+      <div id="adminPin" class="admin-pin">
+        <h3>STAFF ONLY</h3>
+        <div class="pin-dots" id="pinDots"></div>
+        <div class="pin-pad" id="pinPad"></div>
+        <button class="pill ghost" type="button" data-close>CLOSE</button>
+      </div>
+
+      <div id="adminPanel" class="admin-panel" hidden>
+        <h3>LEADERBOARD ADMIN</h3>
+        <p class="admin-stats" id="adminStats"></p>
+        <div class="admin-list" id="adminList"></div>
+        <div class="admin-actions">
+          <button class="pill" type="button" id="btnExport">EXPORT CSV</button>
+          <button class="pill danger" type="button" id="btnClearAll">CLEAR ALL</button>
+          <button class="pill ghost" type="button" data-close>CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
