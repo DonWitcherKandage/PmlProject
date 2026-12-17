@@ -1,6 +1,6 @@
 {
-  "name": "Puzzle Challenge",
-  "short_name": "Puzzle",
+  "name": "PML Impact Challenge",
+  "short_name": "PML Impact",
   "description": "Stopwatch and leaderboard for the jigsaw puzzle challenge.",
   "start_url": "./index.html",
   "scope": "./",

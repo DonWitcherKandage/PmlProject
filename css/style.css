@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .logo { width: 100%; max-height: calc(var(--u)*55); object-fit: contain; filter: drop-shadow(0 calc(var(--u)*1.5) calc(var(--u)*2) rgba(0,0,0,.45)); }
 .logo.small { width: calc(var(--u)*48); max-height: calc(var(--u)*24); }
 .title-fallback { margin: 0; text-align: center; line-height: .9; font-family: var(--font-head); }
-.title-fallback .t1 { display: block; font-size: calc(var(--u)*17); color: #fff;
+.title-fallback .t1 { display: block; white-space: nowrap; font-size: calc(var(--u)*12); color: #fff;
   text-shadow: 0 calc(var(--u)*.8) 0 #2a3fa8, 0 calc(var(--u)*1.6) calc(var(--u)*2) rgba(0,0,0,.5); letter-spacing: calc(var(--u)*.3); }
 .title-fallback .t2 { display: block; font-size: calc(var(--u)*11.5); margin-top: calc(var(--u)*1);
   background: linear-gradient(180deg, #fff27a, #ffb21c 55%, #ff7d00); -webkit-background-clip: text; background-clip: text; color: transparent;
