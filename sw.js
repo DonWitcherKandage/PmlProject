@@ -2,7 +2,7 @@
    including the logos and background video, is served from the
    device's cache, so it keeps working with no internet.
    Bump VERSION whenever you upload changed files. */
-const VERSION = 'puzzle-challenge-v7';
+const VERSION = 'puzzle-challenge-v8';
 
 const CORE = [
   './', './index.html', './css/style.css', './js/app.js', './manifest.webmanifest',

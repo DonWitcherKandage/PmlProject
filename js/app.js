@@ -418,12 +418,6 @@
   el.cancel.addEventListener('click', () => confirmDialog('Cancel this game? The time will not be saved.', abandonGame));
   el.boardBtn.addEventListener('click', () => showScreen('board'));
   el.back.addEventListener('click', () => showScreen('home'));
-  $('#btnReset').addEventListener('click', () => {
-    if (!records.length) return;
-    confirmDialog(`Reset the leaderboard? All ${records.length} saved times will be deleted. This cannot be undone.`, () => {
-      records = []; persistRecords(); localStorage.removeItem(KEYS.counter); renderBoard();
-    });
-  });
   el.save.addEventListener('click', saveResult);
   el.skip.addEventListener('click', () => { nameBuf = ''; saveResult(); });
 
